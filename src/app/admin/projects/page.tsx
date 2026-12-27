@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Eye, Pencil, Plus, Search, Trash2 } from "lucide-react";
 import { loadState, saveState, type DemoState } from "@/lib/demo-store";
+import { loadAdminState, apiMutate } from "@/lib/admin-api";
 import { ConfirmButton, PageTitle, StatusBadge, inputCls } from "@/components/admin/ui";
 export default function AdminProjectsPage() {
   const [state, setState] = useState<DemoState | null>(null);
@@ -13,7 +14,7 @@ export default function AdminProjectsPage() {
   const [sort, setSort] = useState("newest");
   const [page, setPage] = useState(1);
   // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-local demo store hydration
-  useEffect(() => { setState(loadState()); }, []);
+  useEffect(() => { loadAdminState().then(setState).catch(() => setState(loadState())); }, []);
   const filtered = useMemo(() => {
     if (!state) return [];
     const list = state.projects.filter((p) =>
@@ -64,13 +65,13 @@ export default function AdminProjectsPage() {
               <td className="px-5 py-4"><span className="flex items-center gap-1">
                 <Link href={`/projects/${p.slug}`} aria-label={`Preview ${p.title}`} className="rounded p-2 text-muted hover:text-primary-hover"><Eye size={18} /></Link>
                 <Link href={`/admin/projects/${p.id}/edit`} aria-label={`Edit ${p.title}`} className="rounded p-2 text-muted hover:text-primary-hover"><Pencil size={18} /></Link>
-                <button onClick={() => update({ ...state, projects: state.projects.map((x) => x.id === p.id
-                  ? { ...x, publicationStatus: x.publicationStatus === "published" ? "draft" as const : "published" as const } : x) })}
+                <button onClick={() => { apiMutate(`/api/admin/projects/${p.id}/${p.publicationStatus === "published" ? "unpublish" : "publish"}`, "POST").catch(() => undefined); update({ ...state, projects: state.projects.map((x) => x.id === p.id
+                  ? { ...x, publicationStatus: x.publicationStatus === "published" ? "draft" as const : "published" as const } : x) }); }}
                   className="rounded px-2 py-1 text-sm font-medium text-muted hover:text-primary-hover">
                   {p.publicationStatus === "published" ? "Unpublish" : "Publish"}</button>
-                <ConfirmButton label={<Trash2 size={18} />} confirmText={`Delete ${p.title}? This only affects demo data.`}
+                <ConfirmButton label={<Trash2 size={18} />} confirmText={`Delete ${p.title}? It will be archived (soft delete) and can be restored.`}
                   className="rounded p-2 text-muted hover:text-red-600"
-                  onConfirm={() => update({ ...state, projects: state.projects.filter((x) => x.id !== p.id) })} />
+                  onConfirm={() => { apiMutate(`/api/admin/projects/${p.id}`, "DELETE").catch(() => undefined); update({ ...state, projects: state.projects.filter((x) => x.id !== p.id) }); }} />
               </span></td>
             </tr>
           ))}

@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { use, useEffect, useState } from "react";
 import { loadState, saveState, type DemoState, type InquiryStatus } from "@/lib/demo-store";
+import { loadAdminState } from "@/lib/admin-api";
 import { PageTitle, StatusBadge, inputCls, labelCls } from "@/components/admin/ui";
 const STATUSES: InquiryStatus[] = ["New", "Contacted", "Consultation scheduled", "Proposal sent", "Won", "Lost"];
 export default function InquiryDetailPage({ params }: { params: Promise<{ id: string }> }) {
@@ -9,7 +10,7 @@ export default function InquiryDetailPage({ params }: { params: Promise<{ id: st
   const [state, setState] = useState<DemoState | null>(null);
   const [note, setNote] = useState("");
   // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-local demo store hydration
-  useEffect(() => { setState(loadState()); }, []);
+  useEffect(() => { loadAdminState().then(setState).catch(() => setState(loadState())); }, []);
   if (!state) return <p className="text-muted">Loading inquiry…</p>;
   const inquiry = state.inquiries.find((i) => i.id === id);
   if (!inquiry) return <p className="text-muted">Inquiry not found. <Link href="/admin/inquiries" className="underline">Back</Link></p>;

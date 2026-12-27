@@ -4,8 +4,6 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
-import { submitContactInquiry } from "@/services/contact";
-import { addInquiry } from "@/lib/demo-store";
 
 const schema = z.object({
   name: z.string().min(2, "Please enter your full name"),
@@ -27,13 +25,13 @@ export default function ContactForm() {
   const onSubmit = async (values: FormValues) => {
     setState("sending");
     try {
-      const res = await submitContactInquiry(values);
-      // eslint-disable-next-line react-hooks/purity -- browser-local demo store hydration
-      addInquiry({ id: `inq-${Date.now()}`, name: values.name, email: values.email,
-        phone: values.phone ?? "", projectType: values.inquiryType,
-        location: values.location ?? "", budget: "Not specified",
-        date: new Date().toISOString().slice(0, 10), status: "New", notes: [],
-        preferences: values.message });
+      const apiRes = await fetch("/api/contact", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...values, idempotencyKey: crypto.randomUUID() }),
+      });
+      const payload = await apiRes.json().catch(() => null);
+      if (!apiRes.ok || !payload?.success) throw new Error(payload?.error?.message ?? "Submission failed");
+      const res = { reference: payload.data.reference as string };
       setReference(res.reference); setState("success"); reset();
     } catch { setState("error"); }
   };
@@ -43,8 +41,7 @@ export default function ContactForm() {
         <CheckCircle2 size={44} className="mx-auto text-primary-hover" />
         <h2 className="display mt-5 text-4xl">Thank you — inquiry received.</h2>
         <p className="mx-auto mt-4 max-w-md text-muted">
-          This is a frontend demonstration, so your message was simulated and not emailed.
-          Your demonstration reference is <strong className="text-ink">{reference}</strong>.
+          Your inquiry has been saved. Your reference is <strong className="text-ink">{reference}</strong>.
         </p>
         <button onClick={() => setState("idle")} className="btn btn-dark mt-8">Send another inquiry</button>
       </div>

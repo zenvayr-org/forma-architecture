@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { loadState, saveState, seedState, type DemoState } from "@/lib/demo-store";
+import { loadAdminState } from "@/lib/admin-api";
 import { formatUSD } from "@/lib/pricing";
 import { ConfirmButton, PageTitle, inputCls, labelCls } from "@/components/admin/ui";
 const RATE_LABELS: Record<string, string> = {
@@ -14,7 +15,7 @@ export default function PricingPage() {
   const [sampleType, setSampleType] = useState("residential");
   const [sampleFinish, setSampleFinish] = useState("premium");
   // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-local demo store hydration
-  useEffect(() => { setState(loadState()); }, []);
+  useEffect(() => { loadAdminState().then(setState).catch(() => setState(loadState())); }, []);
   const sample = useMemo(() => {
     if (!state) return 0;
     const p = state.pricing;
@@ -33,7 +34,7 @@ export default function PricingPage() {
         className={inputCls} /></label>
   );
   return (<>
-    <PageTitle title="Pricing" sub="Fictional demonstration rates. Changes apply to new public estimates immediately in this demo; saved quotations keep their snapshot."
+    <PageTitle title="Pricing" sub="Illustrative demonstration rates stored in Neon. Saved quotations keep their pricing snapshot."
       action={<ConfirmButton label={<span className="flex items-center gap-2"><RotateCcw size={16} /> Reset to defaults</span>}
         confirmText="Reset pricing to the original demonstration defaults?"
         className="btn btn-dark"

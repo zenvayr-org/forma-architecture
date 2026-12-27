@@ -64,3 +64,31 @@ no statically generated detail page until Phase 2.
 TypeScript, ESLint and production build pass; 7 pricing-engine tests pass;
 desktop browser interaction tests passed for homepage, projects, services,
 contact and the full quotation flow including PDF download.
+
+---
+
+## Phase 2 backend (complete, not yet deployed)
+
+Neon PostgreSQL + Prisma, Auth.js (Argon2id, SUPER_ADMIN/ADMIN/EDITOR),
+CMS APIs, server quotation engine with pricing snapshots, email outbox
+(Resend-ready), token-protected PDF, admin dashboard on live data.
+
+### Local setup
+1. Copy `.env.example` to `.env.local` and fill values (never commit secrets).
+2. `npm install`
+3. Apply migrations: `npx prisma migrate deploy` (uses `DIRECT_URL`).
+4. Seed concept content: `npx prisma db seed`.
+5. Bootstrap first admin: set `ADMIN_EMAIL` + `ADMIN_INITIAL_PASSWORD`
+   (12+ chars) then `npx tsx scripts/bootstrap-admin.ts`; remove the
+   password from `.env.local` afterwards.
+6. `npm run dev`
+
+### Production notes (Phase 3)
+- Use the **pooled** Neon URL for `DATABASE_URL` on Vercel.
+- Set `AUTH_URL`/`NEXT_PUBLIC_SITE_URL` to the production domain.
+- Add Cloudinary API key/secret to enable signed uploads (disabled safely
+  with a 503 until configured); customer attachments stay private.
+- Add `RESEND_API_KEY` + verified `EMAIL_FROM` domain to send queued
+  outbox emails; until then they remain PENDING (never claimed sent).
+- Add Upstash Redis env vars for production rate limiting.
+- Pricing is illustrative demonstration data, not verified market pricing.

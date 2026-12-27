@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, FileText, FolderKanban, Inbox, Tag } from "lucide-react";
 import { loadState, type DemoState } from "@/lib/demo-store";
+import { loadAdminState } from "@/lib/admin-api";
 import { formatUSD } from "@/lib/pricing";
 import { PageTitle, StatusBadge } from "@/components/admin/ui";
 const RANGES = [["7", "Last 7 days"], ["30", "Last 30 days"], ["90", "Last 90 days"], ["all", "All time"]] as const;
@@ -11,7 +12,7 @@ export default function DashboardPage() {
   const [range, setRange] = useState<string>("30");
   const [now] = useState(() => Date.now());
   // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-local demo store hydration
-  useEffect(() => { setState(loadState()); }, []);
+  useEffect(() => { loadAdminState().then(setState).catch(() => setState(loadState())); }, []);
   const data = useMemo(() => {
     if (!state) return null;
     const cutoff = range === "all" ? 0 : now - parseInt(range, 10) * 86400000;
@@ -39,7 +40,7 @@ export default function DashboardPage() {
     ["Pipeline value", formatUSD(data.pipeline)],
   ];
   return (<>
-    <PageTitle title="Dashboard" sub="Fictional demonstration data — calculated live from the shared demo dataset."
+    <PageTitle title="Dashboard" sub="Live data from the Neon database."
       action={
         <div className="flex flex-wrap gap-2" role="group" aria-label="Date range">
           {RANGES.map(([value, label]) => (

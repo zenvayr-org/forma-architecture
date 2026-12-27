@@ -1,19 +1,29 @@
 "use client";
 import { useEffect, useState } from "react";
 import { loadState, saveState, type DemoState } from "@/lib/demo-store";
+import { loadAdminState, apiMutate } from "@/lib/admin-api";
 import { PageTitle, inputCls, labelCls } from "@/components/admin/ui";
 export default function SettingsPage() {
   const [state, setState] = useState<DemoState | null>(null);
   const [saved, setSaved] = useState(false);
   // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-local demo store hydration
-  useEffect(() => { setState(loadState()); }, []);
+  useEffect(() => { loadAdminState().then(setState).catch(() => setState(loadState())); }, []);
   if (!state) return <p className="text-muted">Loading settings…</p>;
   const settings = state.settings;
   const set = (key: string, value: string | boolean) => {
     setSaved(false);
     setState({ ...state, settings: { ...settings, [key]: value } });
   };
-  const save = () => { saveState(state); setSaved(true); };
+  const save = async () => {
+    try {
+      await apiMutate("/api/admin/settings", "PATCH", {
+        companyName: settings.companyName, companyEmail: settings.email,
+        companyPhone: settings.phone, companyAddress: settings.address,
+        businessHours: settings.hours,
+      });
+      setSaved(true);
+    } catch { setSaved(false); }
+  };
   const text = (key: string, label: string, backend = false) => (
     <label className="block"><span className={labelCls}>{label}{backend && <span className="ml-2 text-xs font-normal text-muted">requires backend</span>}</span>
       <input value={String(settings[key] ?? "")} onChange={(e) => set(key, e.target.value)} className={inputCls} /></label>

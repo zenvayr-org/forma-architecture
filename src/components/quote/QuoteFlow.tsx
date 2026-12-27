@@ -13,8 +13,7 @@ import {
   type FinishLevel, type ProjectType,
 } from "@/lib/pricing";
 import { downloadPdf } from "@/lib/pdf";
-import { submitQuote } from "@/services/quote";
-import { addQuoteAndInquiry, loadState } from "@/lib/demo-store";
+import { loadState } from "@/lib/demo-store";
 import type { Project, Service } from "@/types";
 
 const img = (v: string, n: string) => `https://res.cloudinary.com/d0kojcth/image/upload/${v}/forma/${n}.webp`;
@@ -169,26 +168,32 @@ export default function QuoteFlow({ projects, services }: { projects: Project[];
     setErrors(e);
     if (e.length || submitting) return;
     setSubmitting(true);
-    const res = await submitQuote({
-      projectType: draft.projectType, referenceProject: reference?.slug, style: draft.style,
-      finish: draft.finish, estimate, contact,
-    });
-    addQuoteAndInquiry(
-      { id: `q-${Date.now()}`, reference: res.reference, customer: contact.name, email: contact.email,
-        projectType: TYPES.find((t) => t.id === draft.projectType)?.label ?? draft.projectType,
-        location: `${draft.city}, ${draft.country}`, areaSqFt: Math.round(estimate.areaSqFt),
-        style: draft.style, finish: draft.finish,
-        services: estimate.serviceLines.map((l) => l.label), total: Math.round(estimate.total),
-        rangeLow: Math.round(estimate.rangeLow), rangeHigh: Math.round(estimate.rangeHigh),
-        date: new Date().toISOString().slice(0, 10), status: "Submitted", notes: "", adjustment: 0,
-        requirements: draft.requirements },
-      { id: `inq-${Date.now()}`, name: contact.name, email: contact.email, phone: contact.phone,
-        projectType: TYPES.find((t) => t.id === draft.projectType)?.label ?? draft.projectType,
-        location: `${draft.city}, ${draft.country}`,
-        budget: draft.flexible ? "Flexible" : formatUSD(budgetNum),
-        date: new Date().toISOString().slice(0, 10), status: "New", notes: [],
-        preferences: `${draft.style} style, ${draft.finish} finish. ${contact.notes}` },
-    );
+    let res: { reference: string };
+    try {
+      const apiRes = await fetch("/api/quotes", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          projectType: draft.projectType, area: parseFloat(draft.area) || 0, unit: draft.unit,
+          finish: draft.finish, additionalServices: draft.services,
+          name: contact.name, email: contact.email, phone: contact.phone || undefined,
+          country: draft.country, city: draft.city,
+          floors: parseInt(draft.floors, 10) || undefined,
+          bedrooms: parseInt(draft.bedrooms, 10) || undefined,
+          bathrooms: parseInt(draft.bathrooms, 10) || undefined,
+          style: draft.style, budget: draft.flexible ? undefined : budgetNum || undefined,
+          budgetFlexible: draft.flexible, timeline: draft.timeframe,
+          requirements: draft.requirements, referenceProjectSlug: reference?.slug,
+          consent: true, idempotencyKey: crypto.randomUUID(),
+        }),
+      });
+      const payload = await apiRes.json().catch(() => null);
+      if (!apiRes.ok || !payload?.success) throw new Error(payload?.error?.message ?? "Submission failed");
+      res = { reference: payload.data.reference as string };
+    } catch {
+      setSubmitting(false);
+      setErrors(["We could not save your quotation. Please check your connection and try again — your entries are kept."]);
+      return;
+    }
     setSubmitting(false);
     setConfirmation(res.reference);
   };

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { loadState, saveState, type DemoState, type QuoteStatus } from "@/lib/demo-store";
+import { loadAdminState, apiMutate, QUOTE_STATUS_TO_DB } from "@/lib/admin-api";
 import { formatUSD } from "@/lib/pricing";
 import { PageTitle, StatusBadge, inputCls } from "@/components/admin/ui";
 const STATUSES: QuoteStatus[] = ["Draft", "Submitted", "Under review", "Approved", "Rejected"];
@@ -11,7 +12,7 @@ export default function QuotesPage() {
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("All");
   // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-local demo store hydration
-  useEffect(() => { setState(loadState()); }, []);
+  useEffect(() => { loadAdminState().then(setState).catch(() => setState(loadState())); }, []);
   const filtered = useMemo(() => !state ? [] : state.quotes.filter((q) =>
     (status === "All" || q.status === status) &&
     `${q.reference} ${q.customer} ${q.projectType}`.toLowerCase().includes(query.toLowerCase())),
@@ -42,7 +43,7 @@ export default function QuotesPage() {
               <td className="px-5 py-4">{q.date}</td>
               <td className="px-5 py-4">
                 <select value={q.status} aria-label={`Status for ${q.reference}`}
-                  onChange={(e) => update({ ...state, quotes: state.quotes.map((x) => x.id === q.id ? { ...x, status: e.target.value as QuoteStatus } : x) })}
+                  onChange={(e) => { apiMutate(`/api/admin/quotes/${q.id}/status`, "PATCH", { status: QUOTE_STATUS_TO_DB[e.target.value] }).catch(() => undefined); update({ ...state, quotes: state.quotes.map((x) => x.id === q.id ? { ...x, status: e.target.value as QuoteStatus } : x) }); }}
                   className="border border-line bg-white px-2 py-1.5 text-sm outline-none focus:border-primary">
                   {STATUSES.map((s) => <option key={s}>{s}</option>)}
                 </select>

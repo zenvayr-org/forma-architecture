@@ -4,12 +4,13 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowDown, ArrowUp, Eye, Plus, Trash2 } from "lucide-react";
 import { loadState, saveState, type DemoState } from "@/lib/demo-store";
+import { loadAdminState } from "@/lib/admin-api";
 import { ConfirmButton, PageTitle, StatusBadge, inputCls, labelCls } from "@/components/admin/ui";
 export default function AdminServicesPage() {
   const [state, setState] = useState<DemoState | null>(null);
   const [editing, setEditing] = useState<string | null>(null);
   // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-local demo store hydration
-  useEffect(() => { setState(loadState()); }, []);
+  useEffect(() => { loadAdminState().then(setState).catch(() => setState(loadState())); }, []);
   if (!state) return <p className="text-muted">Loading services…</p>;
   const update = (next: DemoState) => { saveState(next); setState({ ...next }); };
   const patchService = (slug: string, patch: Partial<DemoState["services"][number]>) =>

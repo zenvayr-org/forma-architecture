@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Download, Search, Trash2 } from "lucide-react";
 import { loadState, saveState, type DemoState, type InquiryStatus } from "@/lib/demo-store";
+import { loadAdminState, apiMutate, INQUIRY_STATUS_TO_DB } from "@/lib/admin-api";
 import { ConfirmButton, PageTitle, StatusBadge, inputCls } from "@/components/admin/ui";
 const STATUSES: InquiryStatus[] = ["New", "Contacted", "Consultation scheduled", "Proposal sent", "Won", "Lost"];
 export default function InquiriesPage() {
@@ -11,7 +12,7 @@ export default function InquiriesPage() {
   const [status, setStatus] = useState("All");
   const [sort, setSort] = useState("newest");
   // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-local demo store hydration
-  useEffect(() => { setState(loadState()); }, []);
+  useEffect(() => { loadAdminState().then(setState).catch(() => setState(loadState())); }, []);
   const filtered = useMemo(() => {
     if (!state) return [];
     const list = state.inquiries.filter((i) =>
@@ -57,7 +58,7 @@ export default function InquiriesPage() {
               <td className="px-5 py-4">{i.budget}</td><td className="px-5 py-4">{i.date}</td>
               <td className="px-5 py-4">
                 <select value={i.status} aria-label={`Status for ${i.name}`}
-                  onChange={(e) => update({ ...state, inquiries: state.inquiries.map((x) => x.id === i.id ? { ...x, status: e.target.value as InquiryStatus } : x) })}
+                  onChange={(e) => { apiMutate(`/api/admin/inquiries/${i.id}`, "PATCH", { status: INQUIRY_STATUS_TO_DB[e.target.value] }).catch(() => undefined); update({ ...state, inquiries: state.inquiries.map((x) => x.id === i.id ? { ...x, status: e.target.value as InquiryStatus } : x) }); }}
                   className="border border-line bg-white px-2 py-1.5 text-sm outline-none focus:border-primary">
                   {STATUSES.map((s) => <option key={s}>{s}</option>)}
                 </select>

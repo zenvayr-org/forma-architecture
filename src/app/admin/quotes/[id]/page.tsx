@@ -3,6 +3,7 @@ import Link from "next/link";
 import { use, useEffect, useState } from "react";
 import { Download, Printer } from "lucide-react";
 import { loadState, saveState, type DemoState, type QuoteStatus } from "@/lib/demo-store";
+import { loadAdminState } from "@/lib/admin-api";
 import { formatUSD } from "@/lib/pricing";
 import { downloadPdf } from "@/lib/pdf";
 import { PageTitle, StatusBadge, inputCls, labelCls } from "@/components/admin/ui";
@@ -11,7 +12,7 @@ export default function QuoteDetailPage({ params }: { params: Promise<{ id: stri
   const { id } = use(params);
   const [state, setState] = useState<DemoState | null>(null);
   // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-local demo store hydration
-  useEffect(() => { setState(loadState()); }, []);
+  useEffect(() => { loadAdminState().then(setState).catch(() => setState(loadState())); }, []);
   if (!state) return <p className="text-muted">Loading quotation…</p>;
   const quote = state.quotes.find((q) => q.id === id);
   if (!quote) return <p className="text-muted">Quotation not found. <Link href="/admin/quotes" className="underline">Back</Link></p>;
