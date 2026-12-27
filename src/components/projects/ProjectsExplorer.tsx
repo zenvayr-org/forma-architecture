@@ -1,13 +1,24 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, LayoutGrid, List, Search, X } from "lucide-react";
 import type { Project } from "@/types";
 
-export default function ProjectsExplorer({ projects }: { projects: Project[] }) {
+export default function ProjectsExplorer({ projects: serverProjects }: { projects: Project[] }) {
+  const [projects, setProjects] = useState(serverProjects);
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem("forma-demo-state-v1");
+      if (raw) {
+        const demo = JSON.parse(raw);
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-local demo store hydration
+        if (Array.isArray(demo.projects)) setProjects(demo.projects.filter((p: Project) => p.publicationStatus === "published"));
+      }
+    } catch { /* ignore */ }
+  }, []);
   const router = useRouter(); const pathname = usePathname(); const params = useSearchParams();
   const category = params.get("category") ?? "All Projects";
   const query = params.get("q") ?? "";

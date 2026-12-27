@@ -5,6 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
 import { submitContactInquiry } from "@/services/contact";
+import { addInquiry } from "@/lib/demo-store";
 
 const schema = z.object({
   name: z.string().min(2, "Please enter your full name"),
@@ -27,6 +28,12 @@ export default function ContactForm() {
     setState("sending");
     try {
       const res = await submitContactInquiry(values);
+      // eslint-disable-next-line react-hooks/purity -- browser-local demo store hydration
+      addInquiry({ id: `inq-${Date.now()}`, name: values.name, email: values.email,
+        phone: values.phone ?? "", projectType: values.inquiryType,
+        location: values.location ?? "", budget: "Not specified",
+        date: new Date().toISOString().slice(0, 10), status: "New", notes: [],
+        preferences: values.message });
       setReference(res.reference); setState("success"); reset();
     } catch { setState("error"); }
   };

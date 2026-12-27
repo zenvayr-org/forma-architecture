@@ -14,6 +14,7 @@ import {
 } from "@/lib/pricing";
 import { downloadPdf } from "@/lib/pdf";
 import { submitQuote } from "@/services/quote";
+import { addQuoteAndInquiry, loadState } from "@/lib/demo-store";
 import type { Project, Service } from "@/types";
 
 const img = (v: string, n: string) => `https://res.cloudinary.com/d0kojcth/image/upload/${v}/forma/${n}.webp`;
@@ -79,9 +80,24 @@ export default function QuoteFlow({ projects, services }: { projects: Project[];
   const [submitting, setSubmitting] = useState(false);
   const [confirmation, setConfirmation] = useState<string | null>(null);
   const [summaryOpen, setSummaryOpen] = useState(false);
+  const [, setPricingTick] = useState(0);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const set = (patch: Partial<Draft>) => setDraft((d) => ({ ...d, ...patch }));
 
+  useEffect(() => { // apply admin pricing overrides to the public calculator
+    try {
+      const demo = loadState();
+      Object.assign(pricingConfig.ratesPerSqFt, demo.pricing.rates);
+      Object.assign(pricingConfig.finishMultipliers, demo.pricing.multipliers);
+      pricingConfig.rangeSpread = demo.pricing.rangePercent / 100;
+      demo.pricing.servicePricing.forEach((sp) => {
+        const target = pricingConfig.additionalServices.find((x) => x.id === sp.id);
+        if (target) target.value = sp.value;
+      });
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-local demo store hydration
+      setPricingTick((t) => t + 1);
+    } catch { /* ignore */ }
+  }, []);
   useEffect(() => { // restore saved draft when no URL prefill
     if (refProject || refService) return;
     try {
@@ -157,6 +173,22 @@ export default function QuoteFlow({ projects, services }: { projects: Project[];
       projectType: draft.projectType, referenceProject: reference?.slug, style: draft.style,
       finish: draft.finish, estimate, contact,
     });
+    addQuoteAndInquiry(
+      { id: `q-${Date.now()}`, reference: res.reference, customer: contact.name, email: contact.email,
+        projectType: TYPES.find((t) => t.id === draft.projectType)?.label ?? draft.projectType,
+        location: `${draft.city}, ${draft.country}`, areaSqFt: Math.round(estimate.areaSqFt),
+        style: draft.style, finish: draft.finish,
+        services: estimate.serviceLines.map((l) => l.label), total: Math.round(estimate.total),
+        rangeLow: Math.round(estimate.rangeLow), rangeHigh: Math.round(estimate.rangeHigh),
+        date: new Date().toISOString().slice(0, 10), status: "Submitted", notes: "", adjustment: 0,
+        requirements: draft.requirements },
+      { id: `inq-${Date.now()}`, name: contact.name, email: contact.email, phone: contact.phone,
+        projectType: TYPES.find((t) => t.id === draft.projectType)?.label ?? draft.projectType,
+        location: `${draft.city}, ${draft.country}`,
+        budget: draft.flexible ? "Flexible" : formatUSD(budgetNum),
+        date: new Date().toISOString().slice(0, 10), status: "New", notes: [],
+        preferences: `${draft.style} style, ${draft.finish} finish. ${contact.notes}` },
+    );
     setSubmitting(false);
     setConfirmation(res.reference);
   };

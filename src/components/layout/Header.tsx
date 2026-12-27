@@ -18,6 +18,7 @@ export default function Header(){
     window.addEventListener("keydown",onKey);
     return ()=>{ document.body.style.overflow=""; window.removeEventListener("keydown",onKey); };
   },[open]);
+  if (pathname.startsWith("/admin")) return null;
   const lightHeroPage = pathname==="/" || pathname.startsWith("/projects/") || pathname.startsWith("/services/") || ["/services","/studio"].includes(pathname);
   const light=!scrolled && !open && lightHeroPage;
   return (<>

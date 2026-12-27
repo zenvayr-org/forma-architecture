@@ -1,23 +1,66 @@
-# Forma Architecture
+# Forma Architecture — Concept Portfolio Website by ZENVAYR
 
-Premium architecture portfolio website — ZENVAYR Project 01, Phase 1 / Prompt 01 (foundation, design system and homepage).
+Premium architecture-company website demonstrating ZENVAYR's full-stack
+capabilities: cinematic homepage, interactive project gallery, service pages,
+smart quotation calculator with PDF generation, and a business admin dashboard.
 
-## Stack
-Next.js (App Router), React, TypeScript strict, Tailwind CSS, Framer Motion, GSAP + ScrollTrigger, Lenis, Lucide React, React Hook Form + Zod (installed for upcoming forms).
+> **Concept demonstration.** Forma, its projects, customers, prices and contact
+> details are fictional. Forms are simulated; no email is delivered.
 
-## Run
+## Technology stack
+Next.js (App Router) · React · TypeScript (strict) · Tailwind CSS ·
+Framer Motion · GSAP ScrollTrigger · Lenis · Lucide · React Hook Form · Zod.
+Images hosted on Cloudinary (`forma/…`), originals in `public/images/`.
+
+## Run locally
 ```bash
 npm install
-npm run dev
-npm run typecheck
-npm run lint
-npm run build
+npm run dev        # http://localhost:3000
+npm run typecheck  # TypeScript
+npm run lint       # ESLint
+npm run build      # production build
+node --experimental-strip-types --test tests/pricing.test.mjs
 ```
 
-## Images
-Supplied assets are kept locally in `public/images/` and hosted on Cloudinary under `forma/` (casa-oliva, azure-retreat, alpine-house, maison-lumiere, terra-gallery, mesa-restaurant, studio) for deployment. The Fiverr cover in `reference/` is a design reference only and is not displayed or committed.
+## Public routes
+`/` · `/projects` (filters/search/grid-list/URL params) · `/projects/[slug]`
+(gallery lightbox, materials, related/next) · `/services` · `/services/[slug]` ·
+`/studio` · `/contact` (validated mock form) · `/quote` (9-step calculator,
+`?project=` / `?service=` prefill, uploads, live estimate, PDF) ·
+`/privacy` · `/terms` · designed 404 · `/sitemap.xml` · `/robots.txt`
 
-## Roadmap
-Prompt 02 projects/gallery, 03 services/studio/contact, 04 smart quotation + PDF, 05 admin dashboard. Phase 2: Neon PostgreSQL + Prisma, Auth.js, Cloudinary, Resend. Mock data is isolated in `src/data` behind `src/services/content.ts`.
+## Admin routes (demo)
+`/admin/login` → **Use demo access** (no password; simulated auth only) ·
+`/admin/dashboard` (metrics, charts, date ranges) · `/admin/projects`
+(+ `/new`, `/[id]/edit`) · `/admin/inquiries` (+ detail, CSV export) ·
+`/admin/quotes` (+ detail, adjustments, PDF) · `/admin/services` ·
+`/admin/pricing` (live sample; affects public calculator) · `/admin/settings`
 
-Concept portfolio website by ZENVAYR. Demonstration content only.
+## Mock data behaviour
+Shared fictional dataset in `src/lib/demo-store.ts`, persisted browser-locally
+(`forma-demo-state-v1`). Quote/contact submissions appear in admin; admin
+pricing changes affect new public estimates; publishing a project adds it to
+the public gallery. Saved quotations keep their pricing snapshot.
+**Reset demo data** is in the admin sidebar. This is not a real database.
+
+## Project structure
+`src/app` routes · `src/components/{layout,home,projects,services,quote,contact,admin,ui,animations}` ·
+`src/data` typed mock content · `src/lib` pricing/PDF/demo-store ·
+`src/services` data-access + mock API services · `tests/` pricing tests.
+
+## Phase 2 backend integration
+Replace mock services with Next.js Route Handlers + Neon PostgreSQL + Prisma,
+Auth.js (real admin auth), Cloudinary uploads, Resend email:
+`GET /api/pricing`, `POST /api/quotes`, `POST /api/uploads`, `POST /api/contact`,
+plus CRUD for projects/inquiries/quotes/services/settings. Server must
+recalculate prices authoritatively.
+
+## Known limitations
+Frontend-only demo: simulated login/submissions, browser-local data,
+illustrative USD pricing, PDF generated client-side, new admin projects have
+no statically generated detail page until Phase 2.
+
+## Testing
+TypeScript, ESLint and production build pass; 7 pricing-engine tests pass;
+desktop browser interaction tests passed for homepage, projects, services,
+contact and the full quotation flow including PDF download.
