@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { ChevronsLeftRight } from "lucide-react";
-export default function BeforeAfter(){
+export default function BeforeAfter({image="https://res.cloudinary.com/d0kojcth/image/upload/v1798362050/forma/maison-lumiere.webp",alt="Renovated space after transformation, concept visualization"}:{image?:string;alt?:string}){
   const [pos,setPos]=useState(52); const ref=useRef<HTMLDivElement>(null); const dragging=useRef(false);
   const update=(clientX:number)=>{ const r=ref.current?.getBoundingClientRect(); if(!r)return; setPos(Math.min(96,Math.max(4,((clientX-r.left)/r.width)*100))); };
   return (<div>
@@ -11,9 +11,9 @@ export default function BeforeAfter(){
       onPointerDown={e=>{dragging.current=true;(e.target as HTMLElement).setPointerCapture?.(e.pointerId);update(e.clientX);}}
       onPointerMove={e=>{if(dragging.current)update(e.clientX);}}
       onPointerUp={()=>{dragging.current=false;}} onPointerCancel={()=>{dragging.current=false;}}>
-      <Image src="https://res.cloudinary.com/d0kojcth/image/upload/v1798362050/forma/maison-lumiere.webp" alt="Renovated apartment interior after transformation, concept visualization" fill sizes="100vw" className="object-cover" draggable={false}/>
+      <Image src={image} alt={alt} fill sizes="100vw" className="object-cover" draggable={false}/>
       <div className="absolute inset-0 overflow-hidden" style={{clipPath:`inset(0 ${100-pos}% 0 0)`}}>
-        <Image src="https://res.cloudinary.com/d0kojcth/image/upload/v1798362050/forma/maison-lumiere.webp" alt="" fill sizes="100vw" draggable={false} className="object-cover grayscale contrast-[.92] brightness-[.72] sepia-[.35]"/>
+        <Image src={image} alt="" fill sizes="100vw" draggable={false} className="object-cover grayscale contrast-[.92] brightness-[.72] sepia-[.35]"/>
       </div>
       <span className="absolute left-4 top-4 bg-charcoal/70 px-3 py-1 text-xs font-semibold uppercase tracking-[.18em] text-white backdrop-blur">Before</span>
       <span className="absolute right-4 top-4 bg-primary px-3 py-1 text-xs font-semibold uppercase tracking-[.18em] text-charcoal">After</span>

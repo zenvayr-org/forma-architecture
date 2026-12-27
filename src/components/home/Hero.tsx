@@ -5,9 +5,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
 const slides=[
-  {title:"Casa Oliva",place:"Mallorca, Spain",category:"Residential Architecture",image:"https://res.cloudinary.com/d0kojcth/image/upload/v1798362047/forma/casa-oliva.webp",alt:"Modern Mediterranean villa with exposed concrete, wood, glass and olive trees in golden-hour light"},
-  {title:"Azure Retreat",place:"Menorca, Spain",category:"Hospitality Architecture",image:"https://res.cloudinary.com/d0kojcth/image/upload/v1798362048/forma/azure-retreat.webp",alt:"Luxury coastal retreat in warm evening light"},
-  {title:"Alpine House",place:"Dolomites, Italy",category:"Residential Architecture",image:"https://res.cloudinary.com/d0kojcth/image/upload/v1798362049/forma/alpine-house.webp",alt:"Contemporary mountain residence in the Dolomites"},
+  {slug:"casa-oliva",title:"Casa Oliva",place:"Mallorca, Spain",category:"Residential Architecture",image:"https://res.cloudinary.com/d0kojcth/image/upload/v1798362047/forma/casa-oliva.webp",alt:"Modern Mediterranean villa with exposed concrete, wood, glass and olive trees in golden-hour light"},
+  {slug:"azure-retreat",title:"Azure Retreat",place:"Menorca, Spain",category:"Hospitality Architecture",image:"https://res.cloudinary.com/d0kojcth/image/upload/v1798362048/forma/azure-retreat.webp",alt:"Luxury coastal retreat in warm evening light"},
+  {slug:"alpine-house",title:"Alpine House",place:"Dolomites, Italy",category:"Residential Architecture",image:"https://res.cloudinary.com/d0kojcth/image/upload/v1798362049/forma/alpine-house.webp",alt:"Contemporary mountain residence in the Dolomites"},
 ];
 const DURATION=6500;
 export default function Hero(){
@@ -40,7 +40,7 @@ export default function Hero(){
           <p className="text-[12px] font-semibold uppercase tracking-[.24em] text-white/85">{slide.place} &nbsp;·&nbsp; {slide.category}</p>
           <h1 className="display mt-3 text-[clamp(3.4rem,9vw,7.5rem)]">{slide.title}</h1>
           <div className="mt-5 flex flex-wrap items-center gap-4">
-            <Link href="/projects" className="group inline-flex items-center gap-2 border-b border-white/60 pb-1 font-medium hover:border-primary hover:text-primary">View project <ArrowUpRight size={18} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"/></Link>
+            <Link href={`/projects/${slide.slug}`} className="group inline-flex items-center gap-2 border-b border-white/60 pb-1 font-medium hover:border-primary hover:text-primary">View project <ArrowUpRight size={18} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"/></Link>
             <Link href="/quote" className="btn btn-primary lg:hidden">Get a quote</Link>
           </div>
         </motion.div>

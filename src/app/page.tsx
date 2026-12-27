@@ -40,7 +40,7 @@ export default async function HomePage(){
         <div className="mt-14 grid gap-x-8 gap-y-14 md:grid-cols-12">
           {projects.map((p,i)=>(
             <Reveal key={p.slug} delay={(i%2)*.1} className={i%4===0?"md:col-span-7":i%4===1?"md:col-span-5 md:mt-24":i%4===2?"md:col-span-5":"md:col-span-7 md:mt-24"}>
-              <Link href="/projects" className="group block" aria-label={`${p.title}, ${p.location}, ${p.category}`}>
+              <Link href={`/projects/${p.slug}`} className="group block" aria-label={`${p.title}, ${p.location}, ${p.category}`}>
                 <div className={`img-zoom relative overflow-hidden ${i%4===0||i%4===3?"aspect-[16/10]":"aspect-[4/3]"}`}>
                   <Image src={p.image} alt={p.alt} fill sizes="(max-width:768px) 100vw, 60vw" className="object-cover"/>
                   <span className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-primary text-charcoal opacity-0 transition-all duration-300 group-hover:opacity-100"><ArrowUpRight size={19}/></span>
