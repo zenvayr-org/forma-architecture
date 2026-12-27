@@ -23,6 +23,6 @@ export default function BeforeAfter({image="https://res.cloudinary.com/d0kojcth/
       <input type="range" min={4} max={96} value={Math.round(pos)} onChange={e=>setPos(Number(e.target.value))}
         aria-label="Reveal after image" className="absolute inset-x-0 bottom-3 mx-auto w-[min(420px,80%)] accent-[#FF8A00]"/>
     </div>
-    <p className="mt-3 text-sm text-muted">Concept visualization of the same space — drag, use touch, or the slider to compare.</p>
+    <p className="mt-3 text-sm text-white/60">Concept visualization of the same space — drag, use touch, or the slider to compare.</p>
   </div>);
 }

@@ -47,7 +47,7 @@ export default function ProjectGallery({ images, title }: { images: GalleryImage
       {open !== null && (
         <motion.div role="dialog" aria-modal="true" aria-label={`${title} image gallery`}
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[80] flex flex-col bg-charcoal/97 text-white"
+          className="fixed inset-0 z-[80] flex flex-col bg-[#141414] text-white"
           onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }}
           onTouchEnd={(e) => { if (touchX.current === null) return; const dx = e.changedTouches[0].clientX - touchX.current; if (Math.abs(dx) > 48) step(dx < 0 ? 1 : -1); touchX.current = null; }}>
           <div className="flex items-center justify-between px-5 py-4 sm:px-8">

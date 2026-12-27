@@ -16,3 +16,6 @@ export async function getRelatedProjects(project: (typeof projects)[number]) {
   );
   return [...bySlug, ...sameCategory].slice(0, 3);
 }
+export async function getServiceBySlug(slug: string) {
+  return services.find((s) => s.slug === slug);
+}

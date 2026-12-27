@@ -14,4 +14,7 @@ export type Project = {
 };
 export type Service = {
   id: string; slug: string; title: string; description: string; image: string; alt: string;
+  longDescription: string; benefits: string[]; included: string[];
+  process: { title: string; text: string }[]; deliverables: string[];
+  faqs: { question: string; answer: string }[]; relatedProjects: string[];
 };

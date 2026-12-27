@@ -18,7 +18,7 @@ export default function Header(){
     window.addEventListener("keydown",onKey);
     return ()=>{ document.body.style.overflow=""; window.removeEventListener("keydown",onKey); };
   },[open]);
-  const lightHeroPage = pathname!=="/projects" && pathname!=="/privacy" && pathname!=="/terms";
+  const lightHeroPage = pathname==="/" || pathname.startsWith("/projects/") || pathname.startsWith("/services/") || ["/services","/studio","/quote"].includes(pathname);
   const light=!scrolled && !open && lightHeroPage;
   return (<>
     <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled&&!open?"bg-cream/95 backdrop-blur-md shadow-[0_1px_0_#DEDCD6]":"bg-transparent"}`}>
