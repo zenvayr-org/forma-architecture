@@ -1,3 +1,16 @@
-import type { Metadata } from "next"; import PageHero from "@/components/ui/PageHero";
-export const metadata:Metadata={title:"Get a quote",description:"Start a preliminary Forma Architecture project estimate."};
-export default function Page(){ return <PageHero eyebrow="Quotation" title="Your project, estimated with care." text="Our smart multi-step quotation calculator is being built in Prompt 04 — project type, style, finish, live estimate and a downloadable PDF." image="https://res.cloudinary.com/d0kojcth/image/upload/v1798362049/forma/alpine-house.webp" alt="Contemporary alpine residence" note="Until then, explore the projects and services, and note the reference project you like. The calculator will read links such as /quote?project=casa-oliva and prefill your estimate."/>; }
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import QuoteFlow from "@/components/quote/QuoteFlow";
+import { getProjects, getServices } from "@/services/content";
+export const metadata: Metadata = {
+  title: "Get a quote",
+  description: "Smart quotation calculator — a preliminary estimate for your architecture, interior or construction project in minutes.",
+};
+export default async function QuotePage() {
+  const [projects, services] = await Promise.all([getProjects(), getServices()]);
+  return (
+    <Suspense fallback={<section className="shell py-48 text-muted">Loading quotation…</section>}>
+      <QuoteFlow projects={projects} services={services} />
+    </Suspense>
+  );
+}
