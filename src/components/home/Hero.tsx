@@ -27,7 +27,7 @@ export default function Hero(){
     onTouchEnd={e=>{ if(touchX.current===null)return; const dx=e.changedTouches[0].clientX-touchX.current; if(Math.abs(dx)>48)go(dx<0?1:-1); touchX.current=null; }}
     className="relative h-[100svh] min-h-[600px] overflow-hidden bg-charcoal text-white outline-none">
     <AnimatePresence mode="popLayout">
-      <motion.div key={slide.image} className="absolute inset-0" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:reduce?0:1.2,ease:"easeInOut"}}>
+      <motion.div key={slide.image} className="absolute inset-0" initial={{opacity:0.92}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:reduce?0:1.2,ease:"easeInOut"}}>
         <motion.div className="absolute inset-0" initial={{scale:reduce?1:1.06}} animate={{scale:1}} transition={{duration:reduce?0:7,ease:"linear"}}>
           <Image src={slide.image} alt={slide.alt} fill priority={index===0} sizes="100vw" className="object-cover object-[62%_center] md:object-center"/>
         </motion.div>
@@ -53,7 +53,7 @@ export default function Hero(){
             {(paused||reduce)&&<span className="absolute inset-y-0 left-0 bg-primary" style={{width:`${((index+1)/slides.length)*100}%`}}/>}
           </span>
         </div>
-        <div className="hidden items-center gap-2 text-[11px] uppercase tracking-[.2em] text-white/60 md:flex"><span className="block h-8 w-px animate-pulse bg-white/50"/> Scroll</div>
+        <div className="hidden items-center gap-2 text-[11px] uppercase tracking-[.2em] text-white/90 [text-shadow:0_1px_8px_rgba(0,0,0,.55)] md:flex"><span className="block h-8 w-px animate-pulse bg-white/80"/> Scroll</div>
         <div className="flex items-center gap-2">
           <button onClick={()=>setPaused(p=>!p)} aria-label={paused?"Resume automatic slides":"Pause automatic slides"} className="rounded-full border border-white/40 p-3 backdrop-blur-sm transition hover:border-primary hover:text-primary">{paused?<Play size={17}/>:<Pause size={17}/>}</button>
           <button onClick={()=>go(-1)} aria-label="Previous project" className="rounded-full border border-white/40 p-3 backdrop-blur-sm transition hover:border-primary hover:text-primary"><ArrowLeft size={17}/></button>

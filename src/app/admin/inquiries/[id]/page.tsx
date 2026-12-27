@@ -9,7 +9,7 @@ export default function InquiryDetailPage({ params }: { params: Promise<{ id: st
   const { id } = use(params);
   const [state, setState] = useState<DemoState | null>(null);
   const [note, setNote] = useState("");
-  // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-local demo store hydration
+   
   useEffect(() => { loadAdminState().then(setState).catch(() => setState(loadState())); }, []);
   if (!state) return <p className="text-muted">Loading inquiry…</p>;
   const inquiry = state.inquiries.find((i) => i.id === id);

@@ -11,7 +11,7 @@ export default function DashboardPage() {
   const [state, setState] = useState<DemoState | null>(null);
   const [range, setRange] = useState<string>("30");
   const [now] = useState(() => Date.now());
-  // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-local demo store hydration
+   
   useEffect(() => { loadAdminState().then(setState).catch(() => setState(loadState())); }, []);
   const data = useMemo(() => {
     if (!state) return null;

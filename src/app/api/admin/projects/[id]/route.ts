@@ -22,7 +22,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
     if (body.updatedAt && new Date(body.updatedAt).getTime() !== existing.updatedAt.getTime()) {
       throw new ApiError("STALE_UPDATE", "This project was changed by someone else. Reload and try again.", 409);
     }
-    const { updatedAt: _ignored, ...data } = body;
+    const { updatedAt, ...data } = body; void updatedAt;
     const project = await prisma.project.update({
       where: { id },
       data: { ...data, publishedAt: data.publicationStatus === "PUBLISHED" && !existing.publishedAt ? new Date() : existing.publishedAt },

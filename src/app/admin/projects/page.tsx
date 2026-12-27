@@ -13,7 +13,7 @@ export default function AdminProjectsPage() {
   const [status, setStatus] = useState("All");
   const [sort, setSort] = useState("newest");
   const [page, setPage] = useState(1);
-  // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-local demo store hydration
+   
   useEffect(() => { loadAdminState().then(setState).catch(() => setState(loadState())); }, []);
   const filtered = useMemo(() => {
     if (!state) return [];

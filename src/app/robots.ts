@@ -1,7 +1,11 @@
 import type { MetadataRoute } from "next";
+import { isPortfolioMode, siteUrl } from "@/lib/app-mode";
 export default function robots(): MetadataRoute.Robots {
+  if (isPortfolioMode) {
+    return { rules: { userAgent: "*", disallow: "/" } };
+  }
   return {
-    rules: { userAgent: "*", allow: "/", disallow: "/admin" },
-    sitemap: "https://forma-architecture-sage.vercel.app/sitemap.xml",
+    rules: { userAgent: "*", allow: "/", disallow: ["/admin", "/api"] },
+    sitemap: `${siteUrl}/sitemap.xml`,
   };
 }

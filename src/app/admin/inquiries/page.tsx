@@ -11,7 +11,7 @@ export default function InquiriesPage() {
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("All");
   const [sort, setSort] = useState("newest");
-  // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-local demo store hydration
+   
   useEffect(() => { loadAdminState().then(setState).catch(() => setState(loadState())); }, []);
   const filtered = useMemo(() => {
     if (!state) return [];

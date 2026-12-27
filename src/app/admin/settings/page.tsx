@@ -1,12 +1,12 @@
 "use client";
 import { useEffect, useState } from "react";
-import { loadState, saveState, type DemoState } from "@/lib/demo-store";
+import { loadState, type DemoState } from "@/lib/demo-store";
 import { loadAdminState, apiMutate } from "@/lib/admin-api";
 import { PageTitle, inputCls, labelCls } from "@/components/admin/ui";
 export default function SettingsPage() {
   const [state, setState] = useState<DemoState | null>(null);
   const [saved, setSaved] = useState(false);
-  // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-local demo store hydration
+   
   useEffect(() => { loadAdminState().then(setState).catch(() => setState(loadState())); }, []);
   if (!state) return <p className="text-muted">Loading settings…</p>;
   const settings = state.settings;

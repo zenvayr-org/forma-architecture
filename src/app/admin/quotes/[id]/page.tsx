@@ -11,7 +11,7 @@ const STATUSES: QuoteStatus[] = ["Draft", "Submitted", "Under review", "Approved
 export default function QuoteDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const [state, setState] = useState<DemoState | null>(null);
-  // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-local demo store hydration
+   
   useEffect(() => { loadAdminState().then(setState).catch(() => setState(loadState())); }, []);
   if (!state) return <p className="text-muted">Loading quotation…</p>;
   const quote = state.quotes.find((q) => q.id === id);

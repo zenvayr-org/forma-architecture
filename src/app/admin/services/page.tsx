@@ -9,7 +9,7 @@ import { ConfirmButton, PageTitle, StatusBadge, inputCls, labelCls } from "@/com
 export default function AdminServicesPage() {
   const [state, setState] = useState<DemoState | null>(null);
   const [editing, setEditing] = useState<string | null>(null);
-  // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-local demo store hydration
+   
   useEffect(() => { loadAdminState().then(setState).catch(() => setState(loadState())); }, []);
   if (!state) return <p className="text-muted">Loading services…</p>;
   const update = (next: DemoState) => { saveState(next); setState({ ...next }); };

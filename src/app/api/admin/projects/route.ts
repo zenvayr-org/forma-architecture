@@ -26,7 +26,7 @@ export async function POST(req: Request) {
   try {
     const user = await requirePermission("projects:manage");
     const body = projectSchema.parse(await req.json());
-    const { updatedAt: _ignored, ...data } = body;
+    const { updatedAt, ...data } = body; void updatedAt;
     const project = await prisma.project.create({
       data: { ...data, slug: body.slug ?? slugify(body.title), createdById: user.id,
         publishedAt: body.publicationStatus === "PUBLISHED" ? new Date() : null },

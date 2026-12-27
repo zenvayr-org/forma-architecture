@@ -14,7 +14,7 @@ export default function PricingPage() {
   const [sampleArea, setSampleArea] = useState(2000);
   const [sampleType, setSampleType] = useState("residential");
   const [sampleFinish, setSampleFinish] = useState("premium");
-  // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-local demo store hydration
+   
   useEffect(() => { loadAdminState().then(setState).catch(() => setState(loadState())); }, []);
   const sample = useMemo(() => {
     if (!state) return 0;

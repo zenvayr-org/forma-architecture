@@ -11,7 +11,7 @@ export default function QuotesPage() {
   const [state, setState] = useState<DemoState | null>(null);
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("All");
-  // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-local demo store hydration
+   
   useEffect(() => { loadAdminState().then(setState).catch(() => setState(loadState())); }, []);
   const filtered = useMemo(() => !state ? [] : state.quotes.filter((q) =>
     (status === "All" || q.status === status) &&

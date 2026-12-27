@@ -15,7 +15,7 @@ export default function Process(){
     gsap.registerPlugin(ScrollTrigger);
     const ctx=gsap.context(()=>{
       gsap.fromTo(".process-line",{scaleX:0},{scaleX:1,transformOrigin:"left",ease:"none",
-        scrollTrigger:{trigger:ref.current,start:"top 75%",end:"bottom 55%",scrub:1}});
+        scrollTrigger:{trigger:ref.current,start:"top 75%",end:"top 35%",scrub:1}});
       gsap.from(".process-stage",{opacity:0,y:30,stagger:.14,duration:.8,ease:"power3.out",
         scrollTrigger:{trigger:ref.current,start:"top 78%"}});
     },ref);

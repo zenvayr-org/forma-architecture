@@ -36,9 +36,9 @@ export async function processOutbox(limit = 20) {
   });
   const results: { id: string; status: string }[] = [];
   for (const email of pending) {
-    if (!process.env.RESEND_API_KEY) {
+    if (!process.env.RESEND_API_KEY || process.env.APP_MODE !== "business") {
       // Development mode: stay queued, never claim delivery.
-      results.push({ id: email.id, status: "QUEUED_NO_PROVIDER" });
+      results.push({ id: email.id, status: "QUEUED_PORTFOLIO_MODE" });
       continue;
     }
     try {
