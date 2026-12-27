@@ -1,0 +1,3 @@
+import type { Metadata } from "next";
+export const metadata:Metadata={title:"Privacy policy"};
+export default function Page(){ return <section className="shell max-w-3xl py-40"><p className="eyebrow">Legal</p><h1 className="display mt-5 text-6xl">Privacy policy</h1><div className="mt-8 space-y-5 text-muted"><p>This is a demonstration policy for a concept portfolio website and requires review before any commercial launch.</p><p>In the completed product, contact and quotation inquiries, uploaded reference images and consent choices will be handled only to respond to your request. No personal information is collected by this frontend phase.</p></div></section>; }

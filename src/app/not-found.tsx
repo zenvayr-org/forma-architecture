@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function NotFound(){ return <section className="shell py-44 text-center"><p className="eyebrow">404</p><h1 className="display mt-5 text-6xl md:text-7xl">This space doesn’t exist yet.</h1><p className="mx-auto mt-5 max-w-md text-muted">The page you are looking for has not been built — or has moved.</p><Link href="/" className="btn btn-primary mt-8">Return home</Link></section>; }

@@ -1,0 +1,3 @@
+import type { Metadata } from "next"; import PageHero from "@/components/ui/PageHero";
+export const metadata:Metadata={title:"Contact",description:"Discuss your project with Forma Architecture."};
+export default function Page(){ return <PageHero eyebrow="Contact" title="Let’s discuss your project." text="Demonstration contact details: hello@forma.example · +34 600 000 000 · Palma, Spain. The interactive contact form arrives in Prompt 03." image="https://res.cloudinary.com/d0kojcth/image/upload/v1798362051/forma/terra-gallery.webp" alt="Contemporary gallery interior" note="This is a concept portfolio website by ZENVAYR. The address, phone number and email shown are fictional demonstration information, and no inquiry is sent from this page yet."/>; }

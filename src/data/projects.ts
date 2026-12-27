@@ -1,0 +1,9 @@
+import type { Project } from "@/types";
+export const projects: Project[] = [
+  { id:"1", slug:"casa-oliva", title:"Casa Oliva", category:"Residential Architecture", location:"Mallorca", country:"Spain", year:2025, image:"https://res.cloudinary.com/d0kojcth/image/upload/v1798362047/forma/casa-oliva.webp", alt:"Modern Mediterranean villa with concrete, wood, glass and olive trees at golden hour", featured:true },
+  { id:"2", slug:"azure-retreat", title:"Azure Retreat", category:"Hospitality Architecture", location:"Menorca", country:"Spain", year:2025, image:"https://res.cloudinary.com/d0kojcth/image/upload/v1798362048/forma/azure-retreat.webp", alt:"Luxury coastal retreat architecture in warm evening light", featured:true },
+  { id:"3", slug:"alpine-house", title:"Alpine House", category:"Residential Architecture", location:"Dolomites", country:"Italy", year:2024, image:"https://res.cloudinary.com/d0kojcth/image/upload/v1798362049/forma/alpine-house.webp", alt:"Contemporary mountain residence in the Dolomites", featured:true },
+  { id:"4", slug:"maison-lumiere", title:"Maison Lumière", category:"Interior Design", location:"Barcelona", country:"Spain", year:2024, image:"https://res.cloudinary.com/d0kojcth/image/upload/v1798362050/forma/maison-lumiere.webp", alt:"Bright modern European apartment interior", featured:true },
+  { id:"5", slug:"terra-gallery", title:"Terra Gallery", category:"Commercial Architecture", location:"Lisbon", country:"Portugal", year:2023, image:"https://res.cloudinary.com/d0kojcth/image/upload/v1798362051/forma/terra-gallery.webp", alt:"Contemporary art gallery interior with natural materials" },
+  { id:"6", slug:"mesa-restaurant", title:"Mesa Restaurant", category:"Hospitality Architecture", location:"Porto", country:"Portugal", year:2023, image:"https://res.cloudinary.com/d0kojcth/image/upload/v1798362052/forma/mesa-restaurant.webp", alt:"Luxury restaurant interior with warm wood and stone" },
+];
