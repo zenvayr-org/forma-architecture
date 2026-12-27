@@ -22,8 +22,8 @@ const TYPES: { id: ProjectType; label: string; image: string }[] = [
   { id: "commercial", label: "Commercial building", image: img("v1798362051", "terra-gallery") },
   { id: "hospitality", label: "Hospitality project", image: img("v1798362048", "azure-retreat") },
   { id: "interior", label: "Interior design", image: img("v1798362050", "maison-lumiere") },
-  { id: "renovation", label: "Renovation", image: img("v1798362051", "terra-gallery") },
-  { id: "landscape", label: "Landscape design", image: img("v1798362048", "azure-retreat") },
+  { id: "renovation", label: "Renovation", image: "https://res.cloudinary.com/d0kojcth/image/upload/c_fill,w_1200,h_900,g_west/v1798362050/forma/maison-lumiere.webp" },
+  { id: "landscape", label: "Landscape design", image: "https://res.cloudinary.com/d0kojcth/image/upload/c_fill,w_1200,h_900,g_east/v1798362047/forma/casa-oliva.webp" },
 ];
 const STYLES = ["Modern", "Minimalist", "Contemporary", "Mediterranean", "Industrial", "Traditional", "Scandinavian", "Undecided"];
 const FINISHES: { id: FinishLevel; label: string; text: string; features: string[] }[] = [
@@ -496,9 +496,9 @@ export default function QuoteFlow({ projects, services }: { projects: Project[];
                 <div>
                   <div className="grid gap-6 sm:grid-cols-2">
                     <label className="block"><span className={labelCls}>Full name</span>
-                      <input value={contact.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} autoComplete="name" className={inputCls} /></label>
+                      <input value={contact.name} onChange={(e) => { setContact({ ...contact, name: e.target.value }); setErrors([]); }} autoComplete="name" className={inputCls} /></label>
                     <label className="block"><span className={labelCls}>Email address</span>
-                      <input value={contact.email} type="email" onChange={(e) => setContact({ ...contact, email: e.target.value })} autoComplete="email" className={inputCls} /></label>
+                      <input value={contact.email} type="email" onChange={(e) => { setContact({ ...contact, email: e.target.value }); setErrors([]); }} autoComplete="email" className={inputCls} /></label>
                     <label className="block"><span className={labelCls}>Phone number</span>
                       <input value={contact.phone} type="tel" onChange={(e) => setContact({ ...contact, phone: e.target.value })} autoComplete="tel" className={inputCls} /></label>
                     <label className="block"><span className={labelCls}>Preferred contact method</span>
@@ -527,7 +527,7 @@ export default function QuoteFlow({ projects, services }: { projects: Project[];
                     ))}
                   </div>
                   <label className="mt-8 flex items-start gap-3">
-                    <input type="checkbox" checked={contact.consent} onChange={(e) => setContact({ ...contact, consent: e.target.checked })}
+                    <input type="checkbox" checked={contact.consent} onChange={(e) => { setContact({ ...contact, consent: e.target.checked }); setErrors([]); }}
                       className="mt-1 h-5 w-5 shrink-0 accent-[#FF8A00]" />
                     <span className="text-[15px] text-muted">
                       I agree to the demonstration <Link href="/privacy" className="font-medium text-ink underline decoration-primary decoration-2 underline-offset-4">privacy notice</Link> and
